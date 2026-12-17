@@ -1,7 +1,7 @@
 # AccelFix
 Disables Windows mouse acceleration by patching win32kbase.sys in memory: the mouse acceleration gates, the sensitivity factor and the WM_INPUT delta writeback
 
-
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/650fda5f-0dc3-46d2-8015-bb88becafdfc" />
 
 ![GitHub Release Downloads](https://img.shields.io/github/downloads/southtowne/AccelFix/total)
 
