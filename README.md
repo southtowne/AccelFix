@@ -8,7 +8,7 @@ Disables Windows mouse acceleration by patching win32kbase.sys in memory: the mo
 # Usage
 Simply follow the quick and easy steps below ↓
 
-1. Download [AccelFix.exe](https://github.com/southtowne/AccelFix/releases/download/v1/AccelFix.exe).
+1. Download [AccelFix.exe](https://github.com/southtowne/AccelFix/releases/download/v1.1/AccelFix.exe).
 2. Right-click AccelFix.exe -> Run as administrator.
 
 # Supported builds
