@@ -1,5 +1,7 @@
 # AccelFix
-Disables Windows mouse acceleration by patching win32kbase.sys in memory: the mouse acceleration gates, the sensitivity factor and the WM_INPUT delta writeback
+Disables Windows mouse acceleration by patching win32kbase.sys in memory: the mouse acceleration gates, the sensitivity factor and the WM_INPUT delta writeback.
+
+You won't really see, feel, or measure any difference. If Enhanced Pointer Precision is off and pointer speed is set to 6/11, there's no tangible difference. It's basically just enforcing what Windows already does under normal settings, on a per-boot basis. In other words, this project is pretty much useless for 99% of people
 
 <img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/650fda5f-0dc3-46d2-8015-bb88becafdfc" />
 
