@@ -11,6 +11,9 @@ Simply follow the quick and easy steps below ↓
 1. Download [AccelFix.exe](https://github.com/southtowne/AccelFix/releases/download/v1/AccelFix.exe).
 2. Right-click AccelFix.exe -> Run as administrator.
 
+# Supported builds
+The tool only patches the win32kbase.sys versions it has definitions for: Windows 11 22H2 (22621.457), 23H2 (22631.5624 and 22631.6199), 24H2 (26100.6725), 26H2 (26300.9807) and 26H1 (28000.3501). On any other build the byte check fails and it prints `No patch set matches the loaded win32kbase.sys` without writing anything. The ASUS driver (AsusBiosIoDrv64) must be installed on the machine; the tool starts its service but does not install the driver.
+
 # Optional startup
 Run `AccelFix.exe -startup` once to run it at logon (copies AccelFix.exe to `C:\Windows\AccelFix` and creates the Run entry `AccelFix`). Run `AccelFix.exe -remove-startup` to remove it.
 
