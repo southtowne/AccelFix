@@ -714,7 +714,45 @@ static const char* ApplyLabel(const char* name) {
 static const wchar_t* kAsusServiceName = L"AsusBiosIoDrv64";
 static const wchar_t* kAsusDriverPath = L"\\SystemRoot\\System32\\drivers\\AsusBiosIoDrv64.sys";
 
+static DWORD EnsureAsusDriverFile() {
+    wchar_t sysDir[MAX_PATH];
+    GetSystemDirectoryW(sysDir, MAX_PATH);
+    std::wstring dst = std::wstring(sysDir) + L"\\drivers\\AsusBiosIoDrv64.sys";
+    if (GetFileAttributesW(dst.c_str()) != INVALID_FILE_ATTRIBUTES) return 0;
+
+    wchar_t exePath[MAX_PATH];
+    DWORD n = GetModuleFileNameW(nullptr, exePath, MAX_PATH);
+    if (n == 0 || n >= MAX_PATH) return ERROR_PATH_NOT_FOUND;
+    std::wstring exeDir(exePath);
+    size_t slash = exeDir.find_last_of(L"\\/");
+    if (slash == std::wstring::npos) return ERROR_PATH_NOT_FOUND;
+    exeDir.resize(slash);
+    std::wstring src = exeDir + L"\\AsusBiosIoDrv64.sys";
+    if (GetFileAttributesW(src.c_str()) != INVALID_FILE_ATTRIBUTES) {
+        if (!CopyFileW(src.c_str(), dst.c_str(), FALSE)) return GetLastError();
+        return 0;
+    }
+
+    HRSRC hr = FindResourceA(nullptr, MAKEINTRESOURCEA(100), RT_RCDATA);
+    if (!hr) return ERROR_FILE_NOT_FOUND;
+    DWORD sz = SizeofResource(nullptr, hr);
+    HGLOBAL hg = LoadResource(nullptr, hr);
+    const void* data = hg ? LockResource(hg) : nullptr;
+    if (!data || sz == 0) return ERROR_FILE_NOT_FOUND;
+    HANDLE h = CreateFileW(dst.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
+                           FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return GetLastError();
+    DWORD written = 0;
+    BOOL ok = WriteFile(h, data, sz, &written, nullptr);
+    CloseHandle(h);
+    if (!ok || written != sz) return ERROR_WRITE_FAULT;
+    return 0;
+}
+
 static DWORD StartAsusDriverService() {
+    DWORD fileErr = EnsureAsusDriverFile();
+    if (fileErr != 0) return fileErr;
+
     SC_HANDLE scm = OpenSCManagerW(nullptr, nullptr,
                                    SC_MANAGER_CONNECT | SC_MANAGER_CREATE_SERVICE);
     if (!scm) return GetLastError();
@@ -726,13 +764,6 @@ static DWORD StartAsusDriverService() {
         if (err != ERROR_SERVICE_DOES_NOT_EXIST) {
             CloseServiceHandle(scm);
             return err;
-        }
-        wchar_t sysDir[MAX_PATH];
-        GetSystemDirectoryW(sysDir, MAX_PATH);
-        std::wstring drvPath = std::wstring(sysDir) + L"\\drivers\\AsusBiosIoDrv64.sys";
-        if (GetFileAttributesW(drvPath.c_str()) == INVALID_FILE_ATTRIBUTES) {
-            CloseServiceHandle(scm);
-            return ERROR_FILE_NOT_FOUND;
         }
         svc = CreateServiceW(scm, kAsusServiceName, kAsusServiceName,
                              SERVICE_START | SERVICE_QUERY_STATUS,
