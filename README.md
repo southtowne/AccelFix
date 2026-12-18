@@ -5,7 +5,6 @@ You won't really see, feel, or measure any difference. If Enhanced Pointer Preci
 
 <img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/650fda5f-0dc3-46d2-8015-bb88becafdfc" />
 
-![GitHub Release Downloads](https://img.shields.io/github/downloads/southtowne/AccelFix/total)
 
 # Usage
 Simply follow the quick and easy steps below ↓
